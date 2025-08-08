@@ -115,6 +115,9 @@ input[type="search"]:focus {
 
 #profile {
   grid-area: "profile";
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
 }
 
 #greeting {
