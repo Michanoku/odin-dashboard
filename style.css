@@ -47,6 +47,7 @@ input {
   flex-direction: column;
   gap: 50px;
   padding: 20px;
+  z-index: 2;
   /*grid-template-rows: repeat(auto-fit, minmax(50px, 1fr));*/
 }
 
@@ -89,10 +90,13 @@ input {
   'greeting action';
   padding: 20px 40px;
   gap: 15px;
+  z-index: 1;
+  -webkit-box-shadow: 0px 5px 15px 5px #a3a3a3; 
+  box-shadow: 0px 5px 15px 5px #a3a3a3; 
 }
 
 #search {
-  grid-area: "search";
+  grid-area: search;
   display: flex;
   align-items: center;
   gap: 15px;
@@ -114,7 +118,7 @@ input[type="search"]:focus {
 }
 
 #profile {
-  grid-area: "profile";
+  grid-area: profile;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -128,7 +132,7 @@ input[type="search"]:focus {
 }
 
 #greeting {
-  grid-area: "greeting";
+  grid-area: greeting;
   display: flex;
   align-items: center;
   justify-content: start;
@@ -144,7 +148,7 @@ input[type="search"]:focus {
 }
 
 #action {
-  grid-area: "action";
+  grid-area: action;
   display: flex;
   align-items: center;
   justify-content: space-around;
@@ -166,5 +170,78 @@ button {
   grid-column: 2 / 3;
   display: grid;
   grid-template-columns: 3fr 1fr;
-  grid-template-rows: repeat(2fr);
+  grid-template-rows: repeat(2, 1fr);
+  grid-template-areas:
+    'projects announcements'
+    'projects trending';  
 }
+
+#content > div {
+  padding: 20px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+#projects {
+  grid-area: projects;
+}
+
+#project-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  margin: 20px 0px;
+  gap: 20px;
+}
+
+.card {
+  height: 200px;
+  background-color: var(--foreground-color);
+  border-radius: 15px;
+  display: grid;
+  grid-template-columns: 15px 1fr;
+  overflow: hidden;
+  -webkit-box-shadow: 5px 4px 5px 0px #a3a3a3; 
+  box-shadow: 5px 4px 5px 0px #a3a3a3; 
+}
+
+.card-accent {
+  grid-column: 1 / 2;
+  background-color: var(--accent-color);
+}
+
+.card-content {
+  grid-column: 2 / 3;
+  display: grid;
+  grid-template-rows: 3fr 1fr;
+  grid-template-areas: 
+  'card-text'
+  'card-action';
+  padding: 20px;
+}
+
+.card-text {
+  grid-area: card-text;
+}
+
+.card-text > div:last-child {
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.card-action {
+  grid-area: card-action;
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: 15px;
+}
+
+#announcements {
+  grid-area: announcements;
+}
+
+#trending {
+  grid-area: trending;
+}
+
+
