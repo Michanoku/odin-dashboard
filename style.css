@@ -22,6 +22,15 @@
   margin: 0;
 }
 
+input {
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+}
+
 #container {
   height: 100vh;
   display: grid;
@@ -84,6 +93,24 @@
 
 #search {
   grid-area: "search";
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+input[type="search"] {
+  width: 100%;
+  font-size: 1rem;
+  border: 0;
+  border-radius: 25px;
+  padding: 5px 10px;
+  background-color: var(--background-color);
+}
+
+input[type="search"]:focus {
+  border: 0;
+  -webkit-box-shadow: 5px 4px 5px 0px #C1C1C1; 
+  box-shadow: 5px 4px 5px 0px #C1C1C1;
 }
 
 #profile {
