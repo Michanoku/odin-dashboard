@@ -129,6 +129,18 @@ input[type="search"]:focus {
 
 #greeting {
   grid-area: "greeting";
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 30px;
+}
+
+#greeting-text {
+  font-size: 2rem;
+}
+
+#greeting-text > div:first-child {
+  font-size: 1.2rem;
 }
 
 #action {
