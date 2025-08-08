@@ -117,7 +117,14 @@ input[type="search"]:focus {
   grid-area: "profile";
   display: flex;
   align-items: center;
-  justify-content: space-around;
+  justify-content: center;
+  gap: 30px;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.profile-icon {
+  border-radius: 50%;
 }
 
 #greeting {
